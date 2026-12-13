@@ -1,0 +1,30 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Network proxy: outbound traffic leaves a small local node along a dashed
+       route to a globe. Transparent, self-contained glyph in the DSH plugin blue. -->
+  <circle cx="22" cy="14" r="9.5" fill="url(#dsh-proxy-globe)" />
+  <path
+    d="M22 4.5c3.1 2.5 4.7 5.8 4.7 9.5s-1.6 7-4.7 9.5M22 4.5c-3.1 2.5-4.7 5.8-4.7 9.5s1.6 7 4.7 9.5M12.7 14h18.6"
+    stroke="#FFFFFF"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    opacity="0.85"
+  />
+  <path
+    d="M6.5 27.5c4.2 0 6.2-4.4 8.6-8.4"
+    stroke="url(#dsh-proxy-path)"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-dasharray="0.1 4.4"
+  />
+  <circle cx="6.5" cy="27.5" r="2.7" fill="url(#dsh-proxy-path)" />
+  <defs>
+    <linearGradient id="dsh-proxy-globe" x1="22" y1="4.5" x2="22" y2="23.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69B9FF" />
+      <stop offset="1" stop-color="#324DE2" />
+    </linearGradient>
+    <linearGradient id="dsh-proxy-path" x1="6.5" y1="18" x2="15" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7CB7FF" />
+      <stop offset="1" stop-color="#4A65E8" />
+    </linearGradient>
+  </defs>
+</svg>

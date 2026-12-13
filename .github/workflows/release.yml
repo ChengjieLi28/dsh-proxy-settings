@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Verify tag matches package version
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "tag ${GITHUB_REF_NAME} does not match package version v${version}" >&2
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
+
+      - name: Syntax check and repository validation
+        run: |
+          node --check plugin.js
+          node --check client.js
+          node scripts/validate-repo.mjs
+
+      - name: Build the installable tarball
+        run: |
+          npm pack
+          tgz="dsh-proxy-settings-${VERSION}.tgz"
+          sha256sum "$tgz" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          tar -tzf "$tgz" | head -30
+
+      - name: Create or update the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tgz="dsh-proxy-settings-${VERSION}.tgz"
+          cat > release-notes.md <<'EOF'
+          Set an HTTP proxy in Settings for DSH downloads: plugin installs and updates (pnpm), the plugin market, and DSH's own outbound requests.
+
+          Requires DeepSeek Harness 0.3.x.
+
+          ## Install
+
+          **Through Discover (recommended)**: in DSH open **Plugins → Discover → Add index source** and add
+          `https://cdn.jsdelivr.net/gh/ChengjieLi28/dsh-proxy-settings@main/index.json`,
+          then install the listed version.
+
+          **From a release tarball**: download the tarball below, verify it against `SHA256SUMS.txt`, then install the file:
+
+          ```sh
+          dsh plugin --profile <profile> add ./@@TGZ@@
+          ```
+
+          **From the Git repository**:
+
+          ```sh
+          dsh plugin --profile <profile> add github:ChengjieLi28/dsh-proxy-settings
+          ```
+
+          See the [README](https://github.com/ChengjieLi28/dsh-proxy-settings#readme) for scopes, limitations, and how the proxy reaches pnpm and git.
+          EOF
+          sed -i "s/@@TGZ@@/dsh-proxy-settings-${VERSION}.tgz/" release-notes.md
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$tgz" SHA256SUMS.txt --clobber
+            gh release edit "${GITHUB_REF_NAME}" --notes-file release-notes.md
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              --title "Network proxy ${VERSION}" \
+              --notes-file release-notes.md \
+              "$tgz" SHA256SUMS.txt
+          fi
+
+      - name: Refresh the plugin market index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Read the released tree's requirement before switching to main: main still
+          # carries the previous release's package.json, so the index would otherwise
+          # record the wrong engines.dsh for the new version.
+          engines="$(node -p 'require("./package.json").engines?.dsh ?? ""')"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin main
+          git checkout -f -B main FETCH_HEAD
+          node scripts/make-market-index.mjs --version "$VERSION" --commit "$GITHUB_SHA" --timestamp "$(date +%s)" --engines "$engines"
+          if git diff --quiet -- index.json; then
+            echo "index.json already lists v${VERSION}"
+          else
+            git add index.json
+            git commit -m "market: list v${VERSION}"
+            git push origin main
+          fi
+          curl -fsS "https://purge.jsdelivr.net/gh/ChengjieLi28/dsh-proxy-settings@main/index.json" \
+            && echo "requested jsDelivr cache purge" \
+            || echo "jsDelivr purge request skipped (best effort)"

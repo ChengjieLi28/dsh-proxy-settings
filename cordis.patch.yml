@@ -1,0 +1,6 @@
+# dsh-proxy-settings bundle patch: one dual-face row (Host half = the package
+# default export, browser half = ./client through dsh.client). The row name must
+# match the package name so the browser module registry can resolve the entry.
+- insert:
+    - id: proxy-settings
+      name: 'dsh-proxy-settings'

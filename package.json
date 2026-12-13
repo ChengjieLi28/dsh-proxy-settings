@@ -1,0 +1,76 @@
+{
+  "name": "dsh-proxy-settings",
+  "version": "0.1.1",
+  "description": "Set an HTTP proxy in Settings for DSH downloads: plugin installs and updates (pnpm), the plugin market, and DSH's own outbound requests.",
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "dsh",
+    "proxy",
+    "http-proxy",
+    "network",
+    "downloads",
+    "pnpm",
+    "settings"
+  ],
+  "license": "MIT",
+  "author": "Chengjie Li",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChengjieLi28/dsh-proxy-settings.git"
+  },
+  "homepage": "https://github.com/ChengjieLi28/dsh-proxy-settings#readme",
+  "bugs": {
+    "url": "https://github.com/ChengjieLi28/dsh-proxy-settings/issues"
+  },
+  "type": "module",
+  "main": "plugin.js",
+  "exports": {
+    ".": "./plugin.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "plugin.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-atomic-write": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-http-proxy": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-http-proxy": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "scripts": {
+    "check": "node scripts/validate-repo.mjs",
+    "market:index": "node scripts/make-market-index.mjs"
+  }
+}

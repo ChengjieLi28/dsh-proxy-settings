@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Network proxy",
+    "description": "Set an HTTP proxy in Settings for DSH's downloads. Open Settings from the sidebar and choose Network proxy to turn the proxy on and enter an address such as http://127.0.0.1:7897. Choose the scope next: “Plugin downloads only” routes plugin installations and updates (pnpm and git) through the proxy while DSH's own requests stay direct — the safe default on Windows; “All DSH requests” also routes the plugin market, model calls, and web requests through it, and on Windows programs DSH starts then receive both letter-cases of each proxy variable, a form some scripts (such as PowerShell Start-Process) reject. Localhost, 127.0.0.1, and ::1 always connect directly, and a value DSH cannot route, such as a socks5:// URL, is reported instead of silently ignored. Changes apply immediately, without a restart. The setting is stored in network-proxy.json in the DSH home directory, and turning the proxy off restores direct connections. The agent can read and change the same setting with its proxy_settings tool."
+  }
+}
