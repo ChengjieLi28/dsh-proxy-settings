@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Network proxy for DeepSeek Harness",
+    "zh": "DeepSeek Harness 网络代理"
+  },
+  "description": {
+    "en": "Set an HTTP proxy in Settings for DSH downloads: plugin installs and updates (pnpm), the plugin market, and DSH's own outbound requests.",
+    "zh": "在设置里为 DSH 的下载配置 HTTP 代理：安装和更新插件（pnpm）、插件市场与 DSH 自身的出站请求都会使用它。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-proxy-settings",
+      "title": {
+        "en": "Network proxy",
+        "zh": "网络代理"
+      },
+      "description": {
+        "en": "Set an HTTP proxy in Settings for DSH's downloads. Open Settings from the sidebar and choose Network proxy to turn the proxy on and enter an address such as http://127.0.0.1:7897. Choose the scope next: “Plugin downloads only” routes plugin installations and updates (pnpm and git) through the proxy while DSH's own requests stay direct — the safe default on Windows; “All DSH requests” also routes the plugin market, model calls, and web requests through it, and on Windows programs DSH starts then receive both letter-cases of each proxy variable, a form some scripts (such as PowerShell Start-Process) reject. Localhost, 127.0.0.1, and ::1 always connect directly, and a value DSH cannot route, such as a socks5:// URL, is reported instead of silently ignored. Changes apply immediately, without a restart. The setting is stored in network-proxy.json in the DSH home directory, and turning the proxy off restores direct connections. The agent can read and change the same setting with its proxy_settings tool.",
+        "zh": "在设置里为 DSH 的下载配置 HTTP 代理。从侧栏打开“设置”，选择“网络代理”，开启后填入 http://127.0.0.1:7897 这类地址。接着选择代理范围：“仅插件下载”让安装和更新插件（pnpm、git）走代理，DSH 自身的请求保持直连，是 Windows 上最稳妥的默认值；“DSH 全部请求”还会让插件市场、模型请求和网页请求都走代理，但 Windows 下 DSH 启动的程序会同时收到代理变量的两种大小写，个别脚本（例如 PowerShell Start-Process）可能因此报错。localhost、127.0.0.1 和 ::1 始终直连；DSH 无法使用的地址（如 socks5://）会给出提示，不会被静默忽略。修改立即生效，无需重启。设置保存在 DSH 主目录下的 network-proxy.json，关闭代理即恢复直连。智能体也可以通过 proxy_settings 工具读取和修改同一项设置。"
+      },
+      "icon": "icon.svg",
+      "author": "Chengjie Li",
+      "homepage": "https://github.com/ChengjieLi28/dsh-proxy-settings#readme",
+      "repository": {
+        "url": "https://github.com/ChengjieLi28/dsh-proxy-settings"
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1797168561,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChengjieLi28/dsh-proxy-settings",
+            "commit": "5d8451ea78dd979e1e708160054ae51c0945e267"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
