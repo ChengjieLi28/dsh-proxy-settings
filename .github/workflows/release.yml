@@ -96,10 +96,12 @@ jobs:
           git fetch --depth=1 origin main
           git checkout -f -B main FETCH_HEAD
           node scripts/make-market-index.mjs --version "$VERSION" --commit "$GITHUB_SHA" --timestamp "$(date +%s)" --engines "$engines"
-          if git diff --quiet -- index.json; then
+          # Stage first: on the first release index.json is untracked, and `git diff`
+          # alone would report no change and skip the commit.
+          git add index.json
+          if git diff --cached --quiet -- index.json; then
             echo "index.json already lists v${VERSION}"
           else
-            git add index.json
             git commit -m "market: list v${VERSION}"
             git push origin main
           fi
