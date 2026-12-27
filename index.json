@@ -27,6 +27,18 @@
       },
       "versions": [
         {
+          "version": "0.1.2",
+          "publishTimestamp": 1798353879,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ChengjieLi28/dsh-proxy-settings",
+            "commit": "1bf6e703ccad02ca1cb5f7492aa0b729742741ed"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishTimestamp": 1797168561,
           "source": {
