@@ -4,7 +4,7 @@ One HTTP proxy setting for DeepSeek Harness downloads.
 
 English | [中文](README.zh.md)
 
-Requires DeepSeek Harness 0.3.x (`engines.dsh` is `^0.3.0-rc.1`); verified on DSH 0.3.0-rc.1.
+Requires DeepSeek Harness 0.4.x (`engines.dsh` is `^0.4.0-rc.1`); verified on DSH 0.4.0-rc.1.
 
 ## Features
 

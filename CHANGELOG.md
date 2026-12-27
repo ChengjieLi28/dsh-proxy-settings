@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-27
+
+- Support for DSH `0.4.0-rc.1`: the plugin now declares `engines.dsh: ^0.4.0-rc.1` and peer dependencies on the 0.4.0 packages, and was verified against the running 0.4.0-rc.1 Web composition.
+- No plugin behavior change and no data migration. Every surface this plugin uses is unchanged in 0.4.0: `ctx.tools.register(tool)` and the `defineTool` options, the `/api` exact Fetch route (`connection.fetch.register`), the `settings.section` + `settings.section.icon` slots, the client locale seat (`locale:` → `t` prop), the React 19 client, the shipped `@deepseek-ai/dsh-http-proxy` engine, and `writeFileAtomic` / `resolveDshHome`. The upgrade guides from v0.3.0-rc.1 through v0.4.0-alpha.3 change none of these (associated service keys, `std:timer`, listener options, LLM type maps, and the workspace/session/forge/agent changes do not apply to this plugin).
+- 0.1.1 remains the last release for DSH 0.3.x.
+
 ## 0.1.1 — 2026-12-13
 
 First public release.

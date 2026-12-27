@@ -1,6 +1,6 @@
 {
   "name": "dsh-proxy-settings",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Set an HTTP proxy in Settings for DSH downloads: plugin installs and updates (pnpm), the plugin market, and DSH's own outbound requests.",
   "keywords": [
     "dsh-plugin",
@@ -45,13 +45,13 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.0-rc.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-atomic-write": "^0.3.0-rc.1",
-    "@deepseek-ai/dsh-home-paths": "^0.3.0-rc.1",
-    "@deepseek-ai/dsh-http-proxy": "^0.3.0-rc.1",
-    "@deepseek-ai/dsh-tools": "^0.3.0-rc.1"
+    "@deepseek-ai/dsh-atomic-write": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-http-proxy": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.4.0-rc.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-http-proxy": {

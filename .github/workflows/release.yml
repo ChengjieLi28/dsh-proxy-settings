@@ -49,7 +49,7 @@ jobs:
           cat > release-notes.md <<'EOF'
           Set an HTTP proxy in Settings for DSH downloads: plugin installs and updates (pnpm), the plugin market, and DSH's own outbound requests.
 
-          Requires DeepSeek Harness 0.3.x.
+          Requires DeepSeek Harness 0.4.x.
 
           ## Install
 

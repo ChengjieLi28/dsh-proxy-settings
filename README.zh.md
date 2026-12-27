@@ -4,7 +4,7 @@
 
 [English](README.md) | 中文
 
-需要 DeepSeek Harness 0.3.x（`engines.dsh` 为 `^0.3.0-rc.1`），已在 DSH 0.3.0-rc.1 上验证。
+需要 DeepSeek Harness 0.4.x（`engines.dsh` 为 `^0.4.0-rc.1`），已在 DSH 0.4.0-rc.1 上验证。
 
 ## 功能
 
